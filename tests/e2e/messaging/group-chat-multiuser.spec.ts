@@ -14,6 +14,7 @@ import {
   handleReAuthModal,
   waitForAuthenticatedState,
 } from '../utils/test-user-factory';
+import { TEST_PASSWORD } from '../../helpers/test-password';
 
 // Always use localhost for E2E tests - we're testing local development
 const BASE_URL = 'http://localhost:3000';
@@ -21,7 +22,7 @@ const BASE_URL = 'http://localhost:3000';
 // Test users from environment
 const PRIMARY_USER = {
   email: process.env.TEST_USER_PRIMARY_EMAIL || 'test@example.com',
-  password: process.env.TEST_USER_PRIMARY_PASSWORD || 'TestPassword123!',
+  password: process.env.TEST_USER_PRIMARY_PASSWORD || TEST_PASSWORD,
 };
 
 /**

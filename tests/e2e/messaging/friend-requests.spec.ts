@@ -22,16 +22,17 @@ import {
   dismissCookieBanner,
   performSignIn,
 } from '../utils/test-user-factory';
+import { TEST_PASSWORD } from '../../helpers/test-password';
 
 // Test users - use PRIMARY and TERTIARY from standardized test fixtures
 const USER_A = {
   email: process.env.TEST_USER_PRIMARY_EMAIL || 'test@example.com',
-  password: process.env.TEST_USER_PRIMARY_PASSWORD || 'TestPassword123!',
+  password: process.env.TEST_USER_PRIMARY_PASSWORD || TEST_PASSWORD,
 };
 
 const USER_B = {
   email: process.env.TEST_USER_TERTIARY_EMAIL || 'test-user-b@example.com',
-  password: process.env.TEST_USER_TERTIARY_PASSWORD || 'TestPassword456!',
+  password: process.env.TEST_USER_TERTIARY_PASSWORD || (process.env.TEST_USER_TERTIARY_PASSWORD ?? ''),
 };
 
 // Store display names looked up at runtime

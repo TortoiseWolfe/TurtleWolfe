@@ -4,10 +4,11 @@ import {
   handleReAuthModal,
   waitForAuthenticatedState,
 } from '../utils/test-user-factory';
+import { TEST_PASSWORD } from '../../helpers/test-password';
 
 // Test user credentials
 const TEST_USER_PASSWORD =
-  process.env.TEST_USER_PRIMARY_PASSWORD || 'TestPassword123!';
+  process.env.TEST_USER_PRIMARY_PASSWORD || TEST_PASSWORD;
 
 /**
  * Wait for UI to stabilize after navigation or interaction
@@ -98,7 +99,7 @@ test.describe('Messaging Scroll - User Story 1: View Message Input', () => {
       .fill(process.env.TEST_USER_PRIMARY_EMAIL || 'test@example.com');
     await page
       .getByLabel('Password')
-      .fill(process.env.TEST_USER_PRIMARY_PASSWORD || 'TestPassword123!');
+      .fill(process.env.TEST_USER_PRIMARY_PASSWORD || TEST_PASSWORD);
     await page.getByRole('button', { name: 'Sign In' }).click();
     await waitForAuthenticatedState(page);
   });
@@ -179,7 +180,7 @@ test.describe('Messaging Scroll - User Story 2: Scroll Through Messages', () => 
       .fill(process.env.TEST_USER_PRIMARY_EMAIL || 'test@example.com');
     await page
       .getByLabel('Password')
-      .fill(process.env.TEST_USER_PRIMARY_PASSWORD || 'TestPassword123!');
+      .fill(process.env.TEST_USER_PRIMARY_PASSWORD || TEST_PASSWORD);
     await page.getByRole('button', { name: 'Sign In' }).click();
     await waitForAuthenticatedState(page);
   });
@@ -228,7 +229,7 @@ test.describe('Messaging Scroll - User Story 3: Jump to Bottom Button', () => {
       .fill(process.env.TEST_USER_PRIMARY_EMAIL || 'test@example.com');
     await page
       .getByLabel('Password')
-      .fill(process.env.TEST_USER_PRIMARY_PASSWORD || 'TestPassword123!');
+      .fill(process.env.TEST_USER_PRIMARY_PASSWORD || TEST_PASSWORD);
     await page.getByRole('button', { name: 'Sign In' }).click();
     await waitForAuthenticatedState(page);
   });

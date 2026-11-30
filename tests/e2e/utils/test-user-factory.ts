@@ -12,6 +12,7 @@
 
 import { createClient, SupabaseClient, User } from '@supabase/supabase-js';
 import type { Page } from '@playwright/test';
+import { TEST_PASSWORD } from '../../helpers/test-password';
 
 /**
  * Email domain for test users.
@@ -344,7 +345,7 @@ export function generateTestEmail(prefix = 'e2e-test'): string {
 /**
  * Default test password that meets Supabase requirements
  */
-export const DEFAULT_TEST_PASSWORD = 'TestPassword123!';
+export const DEFAULT_TEST_PASSWORD = TEST_PASSWORD;
 
 /**
  * Dismiss cookie consent banner and promotional banners if visible.
@@ -440,7 +441,7 @@ export async function handleReAuthModal(
   password?: string
 ): Promise<boolean> {
   const testPassword =
-    password || process.env.TEST_USER_PRIMARY_PASSWORD || 'TestPassword123!';
+    password || process.env.TEST_USER_PRIMARY_PASSWORD || TEST_PASSWORD;
 
   // Wait for ReAuthModal to potentially appear (give it time to load)
   const modal = page.locator('[role="dialog"]').first();

@@ -8,6 +8,7 @@
 
 import { test, expect, type Page } from '@playwright/test';
 import { dismissCookieBanner, performSignIn } from '../utils/test-user-factory';
+import { TEST_PASSWORD } from '../../helpers/test-password';
 
 /**
  * Wait for UI to stabilize after navigation or interaction
@@ -33,7 +34,7 @@ async function waitForUIStability(page: Page) {
 // Test user - use PRIMARY from standardized test fixtures (Feature 026)
 const TEST_USER = {
   email: process.env.TEST_USER_PRIMARY_EMAIL || 'test@example.com',
-  password: process.env.TEST_USER_PRIMARY_PASSWORD || 'TestPassword123!',
+  password: process.env.TEST_USER_PRIMARY_PASSWORD || TEST_PASSWORD,
 };
 
 test.describe('GDPR Data Export', () => {

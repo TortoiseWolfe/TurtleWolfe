@@ -11,11 +11,12 @@ import {
   dismissCookieBanner,
   waitForAuthenticatedState,
 } from '../utils/test-user-factory';
+import { TEST_PASSWORD } from '../../helpers/test-password';
 
 // Test user credentials
 const TEST_USER = {
   email: process.env.TEST_USER_PRIMARY_EMAIL || 'test@example.com',
-  password: process.env.TEST_USER_PRIMARY_PASSWORD || 'TestPassword123!',
+  password: process.env.TEST_USER_PRIMARY_PASSWORD || TEST_PASSWORD,
 };
 
 test.describe('Failed Payment Retry Logic', () => {

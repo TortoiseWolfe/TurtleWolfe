@@ -18,6 +18,7 @@ import {
   getUserByEmail,
 } from '../utils/test-user-factory';
 import { createLogger } from '../../../src/lib/logger';
+import { TEST_PASSWORD } from '../../helpers/test-password';
 
 const logger = createLogger('e2e-messaging-performance');
 
@@ -25,7 +26,7 @@ const logger = createLogger('e2e-messaging-performance');
 const TEST_USER_EMAIL =
   process.env.TEST_USER_PRIMARY_EMAIL || 'test@example.com';
 const TEST_USER_PASSWORD =
-  process.env.TEST_USER_PRIMARY_PASSWORD || 'TestPassword123!';
+  process.env.TEST_USER_PRIMARY_PASSWORD || TEST_PASSWORD;
 
 const TEST_USER_B_EMAIL =
   process.env.TEST_USER_TERTIARY_EMAIL || 'test-user-b@example.com';

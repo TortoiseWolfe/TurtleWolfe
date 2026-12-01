@@ -14,6 +14,7 @@ import {
   getAdminClient,
   getUserByEmail,
 } from '../utils/test-user-factory';
+import { TEST_PASSWORD } from '../../helpers/test-password';
 
 // Track setup status
 let setupSucceeded = false;
@@ -22,12 +23,12 @@ let setupError = '';
 // Test user credentials (from .env or defaults)
 const TEST_USER_1 = {
   email: process.env.TEST_USER_PRIMARY_EMAIL || 'test@example.com',
-  password: process.env.TEST_USER_PRIMARY_PASSWORD || 'TestPassword123!',
+  password: process.env.TEST_USER_PRIMARY_PASSWORD || TEST_PASSWORD,
 };
 
 const TEST_USER_2 = {
   email: process.env.TEST_USER_TERTIARY_EMAIL || 'test-user-b@example.com',
-  password: process.env.TEST_USER_TERTIARY_PASSWORD || 'TestPassword456!',
+  password: process.env.TEST_USER_TERTIARY_PASSWORD || (process.env.TEST_USER_TERTIARY_PASSWORD ?? ''),
 };
 
 /**

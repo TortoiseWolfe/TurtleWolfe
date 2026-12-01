@@ -17,13 +17,14 @@
 import { test, expect } from '@playwright/test';
 import path from 'path';
 import { dismissCookieBanner, performSignIn } from '../utils/test-user-factory';
+import { TEST_PASSWORD } from '../../helpers/test-password';
 
 test.describe('Avatar Upload Flow', () => {
   test.beforeEach(async ({ page }) => {
     // Authenticate test user
     const testEmail = process.env.TEST_USER_PRIMARY_EMAIL || 'test@example.com';
     const testPassword =
-      process.env.TEST_USER_PRIMARY_PASSWORD || 'TestPassword123!';
+      process.env.TEST_USER_PRIMARY_PASSWORD || TEST_PASSWORD;
 
     await page.goto('/sign-in');
     const result = await performSignIn(page, testEmail, testPassword);
